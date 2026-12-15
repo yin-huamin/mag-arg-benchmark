@@ -1,5 +1,3 @@
-setwd("D:/project/blaKPC/")
-
 library(tidyverse)
 library(data.table)
 
