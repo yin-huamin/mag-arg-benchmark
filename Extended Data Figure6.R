@@ -3,7 +3,7 @@ rm(list=ls()); gc()
 library(tidyverse)
 library(data.table)
 
-binner <- fread("投稿/nature microbiology/source_data_fig4d_spikein-multi-binner.tsv")
+binner <- fread("source_data_fig4d_spikein-multi-binner.tsv")
 binner <- binner |> 
   mutate(bin_type=factor(bin_type,levels=c("LQ","MQ","HQ"))) %>% 
   mutate(
@@ -217,7 +217,7 @@ for (i in c("MetaBAT2","MaxBin2", "CONCOCT","SemiBin2", "VAMB","DAS_Tool")) {
 pc <- wrap_plots(pc)
 
 # Extended Data Figure6d -------------------------------------------------------
-cpe <- fread("投稿/nature microbiology/source_data_ef6def_cpe-bin.tsv")
+cpe <- fread("source_data_ef6def_cpe-bin.tsv")
 
 pd_data <- cpe %>% 
   dplyr::count(binner,bin_type) %>% 
@@ -241,7 +241,7 @@ pd <- pd_data %>%
 pd
 
 # Extended Data Figure6e -------------------------------------------------------
-cpe <- fread("投稿/nature microbiology/source_data_ef6def_cpe-bin.tsv")
+cpe <- fread("source_data_ef6def_cpe-bin.tsv")
 
 binner_colors <- c(
   "MetaBAT2" = "#D62728", "SemiBin2" = "#1F77B4", "DAS_Tool" = "#FF7F0E",
@@ -287,8 +287,8 @@ pe <- pe + patchwork::inset_element(pe_pie, left = 0.04, bottom = 0.56,
 pe
 
 # Extended Data Figure5f -------------------------------------------------------
-bin_spikein <- fread("投稿/nature microbiology/source_data_fig4d_spikein-multi-binner.tsv") %>% filter(has_blakpc)
-bin_cpe <- fread("投稿/nature microbiology/source_data_ef6def_cpe-bin.tsv")
+bin_spikein <- fread("source_data_fig4d_spikein-multi-binner.tsv") %>% filter(has_blakpc)
+bin_cpe <- fread("source_data_ef6def_cpe-bin.tsv")
 
 pf_data <- rbind(
   bin_spikein %>% select(Marker_lineage,binner) %>% mutate(dataset="spike-in"),
