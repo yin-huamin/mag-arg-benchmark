@@ -1,8 +1,8 @@
 library(tidyverse)
 library(data.table)
 
-arg_kma <- fread("投稿/nature microbiology/source_data_ef7_otherARG-kma.tsv")
-arg_stat <- openxlsx::read.xlsx("投稿/20261208_blaKPC/table_20261030.xlsx",sheet = "S18")
+arg_kma <- fread("source_data_ef7_otherARG-kma.tsv")
+arg_stat <- openxlsx::read.xlsx("table_20261030.xlsx",sheet = "S18")
 
 read_only <- arg_stat %>%
   filter(Read>0 & Contig==0) %>%
