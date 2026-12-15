@@ -5,7 +5,7 @@ library(data.table)
 library(ggpubr)
 library(patchwork)
 
-arg_sum <- fread("投稿/nature microbiology/source_data_fig6bcd_populationARG-screen.tsv")
+arg_sum <- fread("source_data_fig6bcd_populationARG-screen.tsv")
 
 # Extended Data Figure8a -------------------------------------------------------
 pa_data <- rbind(
