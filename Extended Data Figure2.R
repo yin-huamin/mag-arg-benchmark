@@ -167,13 +167,13 @@ pb <- rotate_tree(pb, angle = 90)
 pb
 
 # Extended Data Figure2c -------------------------------------------------------
-country2subregion <- fread("投稿/nature microbiology/source_data_ef2_blakpciso-geometry.tsv")
+country2subregion <- fread("source_data_ef2_blakpciso-geometry.tsv")
 country2subregion <- country2subregion %>% 
   transmute(country = if_else(country_key == "United States of America", "United States", country_key),
             subregion) %>%
   distinct()
 
-isolates <- openxlsx::read.xlsx("投稿/20261208_blaKPC/table_20261030.xlsx",sheet = "S2")
+isolates <- openxlsx::read.xlsx("Supplementary Table.xlsx",sheet = "S2")
 isolates <- isolates %>% 
   merge(country2subregion, by="country") %>%
   distinct(genome_name, .keep_all = T)
