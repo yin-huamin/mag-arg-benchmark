@@ -253,7 +253,7 @@ pd <- ggplot(pd_data, aes(x = Visit.ID, y = Individual.Code)) +#fct_rev(ind_labe
   )
 
 # Figure2E ---------------------------------------------------------------------
-pe_data <- fread("source_data_fig2e_read-level-detection.tsv")
+pe_data <- fread("source_data_fig2e_cpe-metag-read-level-detection.tsv")
 
 pe <- pe_data %>%
   pivot_longer(Template_Coverage:Depth, names_to = "parameter", values_to = "value") %>% 
