@@ -10,10 +10,10 @@ pa_data <- fread("source_data_fig2a_cpe-metadata.tsv")
 individuals <- sort(unique(pa_data$Individual.Code))
 n_isolates <- sum(pa_data$source == "isolate", na.rm = TRUE)
 
-iso <- samples %>%
+iso <- pa_data %>%
   filter(source == "isolate", !is.na(type), type != "") %>%
   distinct(Individual.Code, Visit.ID, type)
-meta <- samples %>%
+meta <- pa_data %>%
   filter(source == "metagenomic") %>%
   distinct(Individual.Code, Visit.ID, not_detected)
 
