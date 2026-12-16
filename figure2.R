@@ -7,12 +7,14 @@ library(ggpattern)
 # Figure2A ---------------------------------------------------------------------
 pa_data <- fread("source_data_fig2a_cpe-metadata.tsv")
 
+visits <- sprintf("V%02d", 0:9)
 individuals <- sort(unique(pa_data$Individual.Code))
 n_isolates <- sum(pa_data$source == "isolate", na.rm = TRUE)
 
 iso <- pa_data %>%
   filter(source == "isolate", !is.na(type), type != "") %>%
   distinct(Individual.Code, Visit.ID, type)
+
 meta <- pa_data %>%
   filter(source == "metagenomic") %>%
   distinct(Individual.Code, Visit.ID, not_detected)
@@ -25,12 +27,13 @@ cells <- bind_rows(iso, meta) %>%
 iso <- inner_join(iso, cells, by = c("Individual.Code", "Visit.ID")) %>%
   arrange(type) %>% 
   group_by(x, y) %>%
-  mutate(n = n(), part = row_number()) %>% ungroup() %>%
+  mutate(n = n(), part = row_number()) %>% 
+  ungroup() %>%
   mutate(polygon = row_number())
 
 # 生成多边形顶点：n==1 画正方形；n==2 画沿反对角线切开的两个三角形
 polys <- iso %>%
-  tidyr::uncount(if_else(n == 1L, 4L, 3L), .id = "vertex") %>%
+  uncount(if_else(n == 1L, 4L, 3L), .id = "vertex") %>%
   mutate(
     xv = x + case_when(n == 1L ~ c(-.5, .5, .5, -.5)[vertex],
                        part == 1L ~ c(-.5, .5, -.5)[vertex],
@@ -40,11 +43,15 @@ polys <- iso %>%
                        TRUE ~ c(-.5, .5, .5)[vertex])
   )
 
-meta <- inner_join(meta, cells, by = key)
-no_isolates <- anti_join(meta, iso, by = key)
+meta <- inner_join(meta, cells)
+
+no_isolates <- anti_join(meta, iso)
 not_detected <- filter(meta, not_detected)
-status <- bind_rows(mutate(no_isolates, status = "No isolates"),
-                    mutate(not_detected, status = "Not detected"))
+
+status <- bind_rows(
+  mutate(no_isolates, status = "none"),
+  mutate(not_detected, status = "stripe")
+)
 
 species_colors <- c(
   "Citrobacter amalonaticus" = "#D72E2E",
@@ -52,12 +59,14 @@ species_colors <- c(
   "Escherichia coli" = "#3D7CAD",
   "Klebsiella pneumoniae" = "#F47D31"
 )
+
 species_labels <- expression(italic("C. amalonaticus"), italic("E. cloacae"),
                              italic("E. coli"), italic("K. pneumoniae"))
+
 patterns <- c("No isolates" = "none", "Not detected" = "stripe")
 
 pa <- ggplot(cells, aes(x, y)) +
-  geom_tile(data = no_isolates, fill = gray, width = 1, height = 1) +
+  geom_tile(data = no_isolates, fill = "grey80", width = 1, height = 1) +
   geom_polygon(data = polys, aes(xv, yv, fill = type, group = polygon), show.legend = TRUE) +
   ggpattern::geom_tile_pattern(
     data = status, aes(pattern = status), fill = NA, color = NA, width = 1, height = 1,
@@ -71,7 +80,7 @@ pa <- ggplot(cells, aes(x, y)) +
   ) +
   ggpattern::scale_pattern_manual(
     name = NULL, values = patterns, limits = names(patterns),
-    guide = guide_legend(order = 2, override.aes = list(fill = c(v, "white"), colour = c(NA, "black")))
+    guide = guide_legend(order = 2, override.aes = list(fill = c("grey80", "white"), colour = c(NA, "black")))
   ) +
   scale_x_continuous(breaks = seq_along(visits), labels = visits,
                      limits = c(0.5, length(visits) + 0.5), expand = c(0, 0)) +
@@ -84,7 +93,6 @@ pa <- ggplot(cells, aes(x, y)) +
         axis.text.x = element_text(angle = 45, hjust = 1),
         legend.key.size = grid::unit(5, "mm"), 
         legend.spacing.y = grid::unit(2, "mm"))
-
 
 # Figure2B ---------------------------------------------------------------------
 pb_data <- fread("source_data_fig2b_contig-level-analysis.tsv")
