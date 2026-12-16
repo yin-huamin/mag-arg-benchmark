@@ -186,7 +186,7 @@ pb <- (pb_left | pb_right) + plot_layout(widths = c(1, 1.1))
 pb
 
 # figure2C ------------
-cpe_metag <- fread("source_data_fig2c,d_Cpecohort-metagenome-detection.tsv")
+cpe_metag <- fread("source_data_fig2c,d_cpe-metagenome-detection.tsv")
 
 pc_data <- cpe_metag %>% 
   transmute(
