@@ -95,7 +95,7 @@ pa <- ggplot(cells, aes(x, y)) +
         legend.spacing.y = grid::unit(2, "mm"))
 
 # Figure2B ---------------------------------------------------------------------
-pb_data <- fread("source_data_fig2b_contig-level-analysis.tsv")
+pb_data <- fread("source_data_fig2b_cpe-contig-level-analysis.tsv")
 
 get_rows <- function(type) pb_data[pb_data$record_type %in% type, ]
 meta <- get_rows("metadata")
