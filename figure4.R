@@ -220,7 +220,7 @@ pf <- ggplot(pf_data, aes(x = bin_type, y = ratio, group = binner, color = binne
   labs(x = NULL, y = "Detection Ratio (%)", color = "Binner") 
 
 # Figure 4G ----------------
-plot_data <- tribble(
+pg_data <- tribble(
   ~alluvium,    ~flow_fill,      ~axis,          ~stratum,         ~Freq,
   
   "r1_MQHQ",    "MQ/HQ",         "Ratio",        "1e-1",           12,
@@ -263,7 +263,7 @@ plot_data <- tribble(
     )
   )
 
-p_l <- plot_data |>
+pg <- pg_data |>
   ggplot(aes(x = axis, y = Freq, stratum = stratum, alluvium = alluvium)) +
   geom_alluvium(
     aes(fill = flow_fill),
