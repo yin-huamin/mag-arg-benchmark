@@ -6,7 +6,7 @@ library(openxlsx)
 
 # Figure5A ---------------------------------------------------------------------
 pa_data <- fread("source_data_fig5a_otherARG.tsv")
-pa_data <- res %>% filter(dataset=="CPE")
+pa_data <- pa_data %>% filter(dataset=="CPE")
 
 amr_keep <- pa_data$`Element symbol`[pa_data$molecule_type=="plasmid"] %>% unique()
 
@@ -56,7 +56,7 @@ pb <- pb_data %>%
 # Figure5C ---------------------------------------------------------------------
 pc_data <- openxlsx::read.xlsx("Supplementary Table.xlsx", sheet = "S18")
 
-pc_data <- pb_data %>% 
+pc_data <- pc_data %>% 
   pivot_longer(Read:DAS_Tool,names_to = "method",values_to = "count")
 
 pc <- pc_data %>% 
