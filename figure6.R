@@ -51,10 +51,10 @@ pb_data <- rbind(
 ) %>% unique()
 
 pb_data <- rbind(
-  pc_data,
+  pb_data,
   arg_sum %>% 
     filter(n_neither>1900) %>% 
-    filter(Class %in% pc_data$Class) %>% 
+    filter(Class %in% pb_data$Class) %>% 
     mutate(firstl = substr(ARG,1,1), .before=ARG) %>% group_by(firstl) %>% filter(row_number()<=1) %>% ungroup() %>% select(-firstl) %>% 
     dplyr::slice_sample(n = 5) %>% arrange(desc(n_mag)) %>% mutate(x_facet = "Both Loss")
 ) %>% unique()
