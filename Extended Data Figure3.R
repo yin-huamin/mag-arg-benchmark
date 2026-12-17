@@ -1,5 +1,3 @@
-rm(list=ls());gc()
-
 library(tidyverse)
 library(data.table)
 library(openxlsx)
@@ -7,9 +5,6 @@ library(ggsci)
 library(patchwork)
 library(mclust)
 library(ggalluvial)
-
-rm(list=ls());gc()
-setwd("D:/project/blaKPC/")
 
 cols <- c(
   "blaKPC-2"="#DB5540",
